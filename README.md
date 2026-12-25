@@ -201,3 +201,10 @@ PcDeck/
 - PcDeck yalnızca **yerel ağda** çalışır; internete hiçbir şey göndermez.
 - Komut kabul etmeden önce her telefon PIN ile eşleşmek zorundadır; 5 hatalı PIN denemesinden sonra bağlantı kesilir.
 - Eşleşme bilgileri ve PIN `pc-server\dist\data\config.json` içinde tutulur; bu klasör depoya **eklenmez**.
+
+---
+
+## Lisans
+
+[MIT](LICENSE). Kullanılan kütüphaneler kendi lisanslarına tabidir
+(NAudio: MIT, LibreHardwareMonitor: MPL-2.0, Intel PresentMon: MIT, OkHttp: Apache-2.0).
