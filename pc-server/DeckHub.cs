@@ -12,7 +12,6 @@ public sealed class DeckClient
     public string RemoteIp { get; init; } = "";
     public string DeviceName { get; set; } = "Telefon";
     public bool Authed { get; set; }
-    public int FailedPins { get; set; }
     public readonly SemaphoreSlim SendLock = new(1, 1);
     public readonly HashSet<string> SentIcons = new(StringComparer.OrdinalIgnoreCase);
 }
@@ -33,6 +32,17 @@ public sealed class DeckHub
 
     public event Action<string>? PairingRequested;
     public event Action? ClientsChanged;
+    /// <summary>Çok sayıda hatalı PIN sonrası kilitlenince: (ip, kilit süresi, yeni PIN).</summary>
+    public event Action<string, TimeSpan, string>? PairingLocked;
+    /// <summary>Doğru PIN'den sonra bilgisayarda onay ister: (cihaz adı, ip) → izin verildi mi.</summary>
+    public Func<string, string, Task<bool>>? ApprovePairing { get; set; }
+
+    // Eşleştirme koruması: tüm bağlantılar için ortak. PIN denemeleri sırayla işlenir,
+    // 5 hatalı denemede eşleştirme kilitlenir (her kilitte süre ikiye katlanır) ve PIN yenilenir.
+    const int MaxPinFailures = 5;
+    readonly SemaphoreSlim _pairingGate = new(1, 1);
+    int _pinFailures, _lockCount;
+    DateTime _lockUntil = DateTime.MinValue;
 
     public DeckHub(AppConfig cfg, MediaService media, AudioService audio, PerfService perf)
     {
@@ -190,27 +200,80 @@ public sealed class DeckHub
         }
         if (!string.IsNullOrEmpty(pin))
         {
-            if (c.FailedPins >= 5)
-            {
-                await SendAsync(c, new { t = "auth_fail", reason = "Çok fazla hatalı deneme. Uygulamayı yeniden açın." });
-                c.Ws.Abort();
-                return;
-            }
-            if (pin.Trim() == _cfg.Pin)
-            {
-                var newToken = _cfg.AddToken();
-                Log.Write($"Yeni cihaz eşleşti: {c.DeviceName} ({c.RemoteIp})");
-                await AuthOkAsync(c, newToken);
-                return;
-            }
-            c.FailedPins++;
-            await Task.Delay(800);
-            await SendAsync(c, new { t = "auth_fail", reason = "PIN hatalı" });
+            await PairWithPinAsync(c, pin);
             return;
         }
         PairingRequested?.Invoke(c.DeviceName);
         await SendAsync(c, new { t = "auth_required", reason = string.IsNullOrEmpty(token) ? "" : "Eşleşme geçersiz, PIN girin" });
     }
+
+    async Task PairWithPinAsync(DeckClient c, string pin)
+    {
+        // Aynı anda yalnızca bir PIN denemesi (paralel bağlantılarla tahmin hızlandırılamaz).
+        if (!await _pairingGate.WaitAsync(TimeSpan.FromSeconds(90)))
+        {
+            await SendAsync(c, new { t = "auth_fail", reason = "Bilgisayar meşgul, biraz sonra tekrar deneyin." });
+            return;
+        }
+        try
+        {
+            var wait = _lockUntil - DateTime.UtcNow;
+            if (wait > TimeSpan.Zero)
+            {
+                await SendAsync(c, new { t = "auth_fail", reason = $"Çok fazla hatalı deneme. Eşleştirme {Minutes(wait)} dakika kilitli." });
+                c.Ws.Abort();
+                return;
+            }
+
+            await Task.Delay(1000); // her deneme en az 1 sn
+
+            if (!_cfg.PinMatches(pin))
+            {
+                _pinFailures++;
+                Log.Write($"Hatalı PIN: {c.DeviceName} ({c.RemoteIp}), {_pinFailures}/{MaxPinFailures}");
+                if (_pinFailures >= MaxPinFailures)
+                {
+                    _pinFailures = 0;
+                    var lockFor = TimeSpan.FromMinutes(Math.Min(5 * Math.Pow(2, _lockCount), 60));
+                    _lockCount++;
+                    _lockUntil = DateTime.UtcNow + lockFor;
+                    var newPin = _cfg.RotatePin();
+                    Log.Write($"Eşleştirme {lockFor.TotalMinutes} dk kilitlendi, PIN yenilendi (son deneme: {c.RemoteIp})");
+                    PairingLocked?.Invoke(c.RemoteIp, lockFor, newPin);
+                    await SendAsync(c, new { t = "auth_fail", reason = $"Çok fazla hatalı deneme. Eşleştirme {Minutes(lockFor)} dakika kilitlendi." });
+                    c.Ws.Abort();
+                    return;
+                }
+                await SendAsync(c, new { t = "auth_fail", reason = $"PIN hatalı ({MaxPinFailures - _pinFailures} deneme hakkı kaldı)" });
+                return;
+            }
+
+            // PIN doğru: bilgisayardaki kullanıcı da onaylamalı.
+            if (ApprovePairing is { } approve)
+            {
+                await SendAsync(c, new { t = "auth_pending", reason = "Bilgisayardaki onay penceresinde \"İzin ver\"e basın…" });
+                bool ok;
+                try { ok = await approve(c.DeviceName, c.RemoteIp); }
+                catch (Exception ex) { Log.Write("Onay penceresi açılamadı: " + ex.Message); ok = false; }
+                if (!ok)
+                {
+                    Log.Write($"Eşleşme reddedildi: {c.DeviceName} ({c.RemoteIp})");
+                    await SendAsync(c, new { t = "auth_fail", reason = "Eşleşme bilgisayarda reddedildi ya da onaylanmadı." });
+                    return;
+                }
+            }
+
+            _pinFailures = 0;
+            _lockCount = 0;
+            if (c.Ws.State != System.Net.WebSockets.WebSocketState.Open) return; // onay beklerken telefon koptu
+            var newToken = _cfg.AddToken();
+            Log.Write($"Yeni cihaz eşleşti: {c.DeviceName} ({c.RemoteIp})");
+            await AuthOkAsync(c, newToken);
+        }
+        finally { _pairingGate.Release(); }
+    }
+
+    static int Minutes(TimeSpan t) => Math.Max(1, (int)Math.Ceiling(t.TotalMinutes));
 
     async Task AuthOkAsync(DeckClient c, string token)
     {

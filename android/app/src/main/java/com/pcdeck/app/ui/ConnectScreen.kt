@@ -131,7 +131,8 @@ private fun PinEntry(pcName: String, onSubmit: (String) -> Unit, onBack: () -> U
     Text("Eşleştirme", fontSize = 20.sp, fontWeight = FontWeight.SemiBold, color = Palette.Text)
     Spacer(Modifier.height(6.dp))
     Text(
-        "$pcName üzerindeki PcDeck tepsi simgesine tıklayın ve gösterilen 6 haneli PIN'i girin.",
+        "$pcName üzerindeki PcDeck tepsi simgesine tıklayın ve gösterilen 6 haneli PIN'i girin. " +
+            "Ardından bilgisayarda açılan pencerede \"İzin ver\"e basın.",
         color = Palette.TextDim, fontSize = 14.sp,
     )
     Spacer(Modifier.height(16.dp))

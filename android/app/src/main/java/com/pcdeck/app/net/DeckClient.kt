@@ -283,6 +283,11 @@ class DeckClient(context: Context) {
                 status.value = ConnStatus.Connected
                 message.value = ""
             }
+            "auth_pending" -> {
+                val reason = o.str("reason").ifEmpty { "Bilgisayardaki onay bekleniyor…" }
+                message.value = reason
+                toasts.tryEmit(reason)
+            }
             "auth_required", "auth_fail" -> {
                 pcName.value = target?.name ?: ""
                 status.value = ConnStatus.NeedPin

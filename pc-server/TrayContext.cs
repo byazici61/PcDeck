@@ -67,6 +67,24 @@ public sealed class TrayContext : ApplicationContext
             _icon.ShowBalloonTip(15000, "PcDeck eşleştirme",
                 $"{name} bağlanmak istiyor.\nTelefona bu PIN'i girin: {_cfg.Pin}", ToolTipIcon.Info), null);
         _hub.ClientsChanged += () => _ui.Post(_ => UpdateTexts(), null);
+        _hub.PairingLocked += (ip, lockFor, _) => _ui.Post(_ =>
+        {
+            UpdateTexts();
+            _icon.ShowBalloonTip(15000, "PcDeck: eşleştirme kilitlendi",
+                $"{ip} adresinden çok sayıda hatalı PIN denendi.\n" +
+                $"Eşleştirme {Math.Ceiling(lockFor.TotalMinutes)} dakika kilitlendi ve PIN yenilendi.",
+                ToolTipIcon.Warning);
+        }, null);
+        _hub.ApprovePairing = (name, ip) =>
+        {
+            var tcs = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+            _ui.Post(_ =>
+            {
+                try { tcs.TrySetResult(PairingApproval.Ask(name, ip)); }
+                catch (Exception ex) { tcs.TrySetException(ex); }
+            }, null);
+            return tcs.Task;
+        };
 
         UpdateTexts();
         _icon.ShowBalloonTip(5000, "PcDeck çalışıyor",

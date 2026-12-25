@@ -127,6 +127,8 @@ Derleme gerekmez; [son sürümden](https://github.com/byazici61/PcDeck/releases/
 1. Telefonda PcDeck'i açın; bilgisayarınız listede görünür, dokunun.
    Görünmezse bilgisayarın IP adresini elle girebilirsiniz (tepsi menüsünde yazar).
 2. Tepsi simgesine sağ tıklayıp menüde görünen **6 haneli PIN**'i telefona girin.
+   Ardından bilgisayarda açılan **"yeni cihaz eşleşmesi"** penceresinde **İzin ver**'e basın
+   (düğme yanlışlıkla tıklanmasın diye ilk 3 saniye kapalıdır; 60 saniye içinde yanıt verilmezse istek reddedilir).
 3. Bitti. Bundan sonra telefon uygulamayı her açtığınızda kendiliğinden bağlanır.
 
 ---
@@ -229,7 +231,9 @@ PcDeck/
 
 ## Güvenlik notları
 - PcDeck yalnızca **yerel ağda** çalışır; internete hiçbir şey göndermez.
-- Komut kabul etmeden önce her telefon PIN ile eşleşmek zorundadır; 5 hatalı PIN denemesinden sonra bağlantı kesilir.
+- Komut kabul etmeden önce her telefon eşleşmek zorundadır. Eşleşme iki adımlıdır: doğru **PIN** + bilgisayarda **"İzin ver" onayı**. PIN bilinse bile bilgisayar başındaki kişi onaylamadan kimse eşleşemez.
+- PIN denemeleri tüm bağlantılar için ortak sayılır ve sırayla, en az 1 saniye arayla işlenir. **5 hatalı denemede** eşleştirme 5 dakika kilitlenir (tekrarında süre 60 dakikaya kadar katlanır), **PIN kendiliğinden yenilenir** ve tepside uyarı çıkar.
+- Telefon–bilgisayar trafiği yerel ağda şifrelenmeden (`ws://`) gider; PcDeck'i yalnızca güvendiğiniz, parolalı ağlarda kullanın.
 - Eşleşme bilgileri ve PIN `pc-server\dist\data\config.json` içinde tutulur; bu klasör depoya **eklenmez**.
 
 ---

@@ -76,6 +76,25 @@ public sealed class AppConfig
         return t;
     }
 
+    /// <summary>Girilen PIN'i sabit sürede karşılaştırır.</summary>
+    public bool PinMatches(string pin)
+    {
+        string current;
+        lock (_lock) current = Pin;
+        var a = System.Text.Encoding.UTF8.GetBytes(pin.Trim());
+        var b = System.Text.Encoding.UTF8.GetBytes(current);
+        return a.Length == b.Length && CryptographicOperations.FixedTimeEquals(a, b);
+    }
+
+    /// <summary>Eşleşmiş cihazlara dokunmadan yeni bir PIN üretir.</summary>
+    public string RotatePin()
+    {
+        string p;
+        lock (_lock) Pin = p = NewPin();
+        Save();
+        return p;
+    }
+
     public void ResetPairing()
     {
         lock (_lock)
