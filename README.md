@@ -6,6 +6,17 @@ Telefon yatay tutulur; sağa sola kaydırarak üç sayfa arasında geçilir: uyg
 medya ve ses kontrolü, canlı performans göstergeleri. Telefon ile bilgisayar aynı Wi-Fi ağı üzerinden
 konuşur, kablo gerekmez.
 
+[![Son sürüm](https://img.shields.io/github/v/release/byazici61/PcDeck?label=s%C3%BCr%C3%BCm)](https://github.com/byazici61/PcDeck/releases/latest)
+[![Lisans: MIT](https://img.shields.io/github/license/byazici61/PcDeck?label=lisans)](LICENSE)
+
+### ⬇️ İndir
+| | Dosya | |
+|---|---|---|
+| 📱 Telefon | [**PcDeck-1.0.apk**](https://github.com/byazici61/PcDeck/releases/download/v1.0.0/PcDeck-1.0.apk) | 10,7 MB · Android 8.0+ |
+| 💻 Bilgisayar | [**PcDeck-Server-1.0-win-x64.zip**](https://github.com/byazici61/PcDeck/releases/download/v1.0.0/PcDeck-Server-1.0-win-x64.zip) | 80 MB · Windows 10/11 x64 |
+
+Tüm sürümler ve değişiklikler: [Sürümler sayfası](https://github.com/byazici61/PcDeck/releases) · Kurulum adımları: [Hızlı kurulum](#hızlı-kurulum-hazır-dosyalarla)
+
 ![Kısayollar](docs/screenshots/kisayollar.png)
 
 | Medya ve ses | Performans |
@@ -64,7 +75,26 @@ konuşur, kablo gerekmez.
 | Telefon | Android 8.0 (API 26) ve üzeri |
 | Ağ | Telefon ve bilgisayar aynı yerel ağda |
 
-### 1. Bilgisayar tarafı (PcDeck sunucusu)
+### Hızlı kurulum (hazır dosyalarla)
+
+Derleme gerekmez; [son sürümden](https://github.com/byazici61/PcDeck/releases/latest) iki dosyayı indirmeniz yeterli.
+
+**Bilgisayar**
+1. [PcDeck-Server-1.0-win-x64.zip](https://github.com/byazici61/PcDeck/releases/download/v1.0.0/PcDeck-Server-1.0-win-x64.zip) dosyasını indirin ve kalıcı bir klasöre çıkarın (ör. `D:\PcDeck-Server`). .NET kurmanız gerekmez.
+2. `PcDeck.exe`'yi çalıştırın; sağ alttaki tepside mor PcDeck simgesi belirir.
+   Windows SmartScreen "tanınmayan uygulama" uyarısı verirse: *Ek bilgi → Yine de çalıştır* (program imzasızdır).
+3. Windows Güvenlik Duvarı izin isterse **izin verin**. Ağınız *Ortak (Public)* görünüyorsa
+   "Ortak ağlar" kutusunu da işaretleyin; aksi hâlde telefon bilgisayarı bulamaz.
+
+**Telefon**
+1. [PcDeck-1.0.apk](https://github.com/byazici61/PcDeck/releases/download/v1.0.0/PcDeck-1.0.apk) dosyasını telefonun tarayıcısıyla indirin
+   (ya da bilgisayara indirip USB ile telefona kopyalayın).
+2. Dosyayı açın. Android "bilinmeyen kaynaklardan yükleme" izni isterse, yalnızca bu kurulum için izin verin.
+3. Kurulum bitince [Eşleştirme](#eşleştirme) adımına geçin.
+
+### Kaynaktan derleme
+
+#### 1. Bilgisayar tarafı (PcDeck sunucusu)
 
 1. [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0) kurun.
 2. Depoyu indirin ve derleyin:
@@ -80,7 +110,7 @@ konuşur, kablo gerekmez.
 4. Windows Güvenlik Duvarı izin isterse **izin verin**. Ağınız *Ortak (Public)* görünüyorsa
    "Ortak ağlar" kutusunu da işaretleyin; aksi hâlde telefon bilgisayarı bulamaz.
 
-### 2. Telefon tarafı
+#### 2. Telefon tarafı
 
 1. [Android Studio](https://developer.android.com/studio) ya da Android SDK + JDK 17 kurun.
 2. Telefonda **Geliştirici seçenekleri → USB hata ayıklama**'yı açıp USB ile bağlayın.
@@ -92,7 +122,7 @@ konuşur, kablo gerekmez.
    ```
    (Android Studio'da `android` klasörünü açıp ▶ Run de yapabilirsiniz.)
 
-### 3. Eşleştirme
+### Eşleştirme
 
 1. Telefonda PcDeck'i açın; bilgisayarınız listede görünür, dokunun.
    Görünmezse bilgisayarın IP adresini elle girebilirsiniz (tepsi menüsünde yazar).
