@@ -12,8 +12,8 @@ konuşur, kablo gerekmez.
 ### ⬇️ İndir
 | | Dosya | |
 |---|---|---|
-| 📱 Telefon | [**PcDeck-1.0.apk**](https://github.com/byazici61/PcDeck/releases/download/v1.0.0/PcDeck-1.0.apk) | 10,7 MB · Android 8.0+ |
-| 💻 Bilgisayar | [**PcDeck-Server-1.0-win-x64.zip**](https://github.com/byazici61/PcDeck/releases/download/v1.0.0/PcDeck-Server-1.0-win-x64.zip) | 80 MB · Windows 10/11 x64 |
+| 📱 Telefon | [**PcDeck-1.1.apk**](https://github.com/byazici61/PcDeck/releases/download/v1.1.0/PcDeck-1.1.apk) | 10,7 MB · Android 8.0+ |
+| 💻 Bilgisayar | [**PcDeck-Server-1.1-win-x64.zip**](https://github.com/byazici61/PcDeck/releases/download/v1.1.0/PcDeck-Server-1.1-win-x64.zip) | 80 MB · Windows 10/11 x64 |
 
 Tüm sürümler ve değişiklikler: [Sürümler sayfası](https://github.com/byazici61/PcDeck/releases) · Kurulum adımları: [Hızlı kurulum](#hızlı-kurulum-hazır-dosyalarla)
 
@@ -80,14 +80,14 @@ Tüm sürümler ve değişiklikler: [Sürümler sayfası](https://github.com/bya
 Derleme gerekmez; [son sürümden](https://github.com/byazici61/PcDeck/releases/latest) iki dosyayı indirmeniz yeterli.
 
 **Bilgisayar**
-1. [PcDeck-Server-1.0-win-x64.zip](https://github.com/byazici61/PcDeck/releases/download/v1.0.0/PcDeck-Server-1.0-win-x64.zip) dosyasını indirin ve kalıcı bir klasöre çıkarın (ör. `D:\PcDeck-Server`). .NET kurmanız gerekmez.
+1. [PcDeck-Server-1.1-win-x64.zip](https://github.com/byazici61/PcDeck/releases/download/v1.1.0/PcDeck-Server-1.1-win-x64.zip) dosyasını indirin ve kalıcı bir klasöre çıkarın (ör. `D:\PcDeck-Server`). .NET kurmanız gerekmez.
 2. `PcDeck.exe`'yi çalıştırın; sağ alttaki tepside mor PcDeck simgesi belirir.
    Windows SmartScreen "tanınmayan uygulama" uyarısı verirse: *Ek bilgi → Yine de çalıştır* (program imzasızdır).
 3. Windows Güvenlik Duvarı izin isterse **izin verin**. Ağınız *Ortak (Public)* görünüyorsa
    "Ortak ağlar" kutusunu da işaretleyin; aksi hâlde telefon bilgisayarı bulamaz.
 
 **Telefon**
-1. [PcDeck-1.0.apk](https://github.com/byazici61/PcDeck/releases/download/v1.0.0/PcDeck-1.0.apk) dosyasını telefonun tarayıcısıyla indirin
+1. [PcDeck-1.1.apk](https://github.com/byazici61/PcDeck/releases/download/v1.1.0/PcDeck-1.1.apk) dosyasını telefonun tarayıcısıyla indirin
    (ya da bilgisayara indirip USB ile telefona kopyalayın).
 2. Dosyayı açın. Android "bilinmeyen kaynaklardan yükleme" izni isterse, yalnızca bu kurulum için izin verin.
 3. Kurulum bitince [Eşleştirme](#eşleştirme) adımına geçin.
