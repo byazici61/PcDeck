@@ -69,7 +69,7 @@ konuşur, kablo gerekmez.
 1. [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0) kurun.
 2. Depoyu indirin ve derleyin:
    ```powershell
-   git clone https://github.com/<kullanici-adi>/PcDeck.git
+   git clone https://github.com/byazici61/PcDeck.git
    cd PcDeck\pc-server
    .\deploy.ps1
    ```
