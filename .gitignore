@@ -1,0 +1,32 @@
+# --- Kişisel / gizli: PIN, eşleşme token'ları, yerel anahtar, günlükler
+**/data/
+*.log
+
+# --- PC sunucusu derleme çıktıları
+pc-server/bin/
+pc-server/obj/
+pc-server/dist/
+pc-server/dist-new/
+# Intel PresentMon: depoya konmaz, tools/get-presentmon.ps1 indirir
+pc-server/tools/PresentMon.exe
+
+# --- Android
+android/.gradle/
+android/.kotlin/
+android/build/
+android/app/build/
+android/local.properties
+android/captures/
+*.apk
+*.aab
+*.keystore
+*.jks
+
+# --- IDE / sistem
+.idea/
+.vs/
+.vscode/
+*.iml
+*.user
+Thumbs.db
+.DS_Store
